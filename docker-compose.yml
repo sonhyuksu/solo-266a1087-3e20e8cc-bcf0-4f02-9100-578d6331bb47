@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: tftp-boot-server:1.0.0
+    image: tftp-boot-server:1.1.0
     container_name: tftp-boot-server
     # HTTP 管理/查询端口；TFTP 使用 UDP 69。
     ports:
@@ -19,6 +19,10 @@ services:
       # 单个 ACK 等待超时（秒）与最大重发次数（不含首次发送）。
       TFTP_TIMEOUT: "1.0"
       TFTP_MAX_RETRIES: "5"
+      # DATA 的 UDP 载荷上限（含 4 字节 TFTP 头），合法 516~1472；
+      # 运行期也可用 PUT /api/tftp/payload-limit 热调整（仅影响新传输）。
+      # 隧道/小 MTU 场景可改为 "1400"（对应最大数据块 1396）。
+      TFTP_UDP_PAYLOAD_LIMIT: "1472"
       # 硬约束：上传文件必须严格小于 16 MiB。
       MAX_FILE_SIZE: "16777216"
     volumes:
